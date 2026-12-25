@@ -15,7 +15,7 @@
         "shortDescription": "Watch and bag trade prices",
         "longDescription": "ElixIQ reads offers for luxury watches and handbags from trade groups and makes them searchable. With this plugin you can look up the median asking price of a watch reference, search public offers and browse the ElixIQ marketplace without signing in.\n\nIf you connect your ElixIQ account, you can also search the latest messages, search your own linked groups, see the price range and 12-month trend of a reference, read your inventory and see how many searches you have left.\n\nThe plugin only reads. It cannot publish, change or buy anything. Phone numbers and contact details are removed from the answers; to contact a seller, open the link on elixiq.io. All prices are asking prices from trade offers, not sold prices and not an appraisal. ElixIQ is made for businesses that trade watches and bags.",
         "developerName": "P&O Global Inc.",
-        "category": "Productivity",
+        "category": "Data & Analytics",
         "capabilities": ["Look up prices", "Search offers", "Read your inventory"],
         "websiteURL": "https://www.elixiq.io/connect",
         "supportURL": "https://www.elixiq.io/support",
