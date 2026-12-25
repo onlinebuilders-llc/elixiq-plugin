@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elixiq": {
+      "type": "http",
+      "url": "https://www.elixiq.io/api/mcp"
+    }
+  }
+}

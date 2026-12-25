@@ -1,0 +1,12 @@
+{
+  "name": "elixiq",
+  "owner": { "name": "ElixIQ.io", "email": "info@elixiq.io" },
+  "description": "The ElixIQ plugin: watch and handbag trade prices, new offers and your own inventory.",
+  "plugins": [
+    {
+      "name": "elixiq",
+      "source": "./",
+      "description": "Look up watch and handbag trade prices, search new offers and check your ElixIQ inventory against the market."
+    }
+  ]
+}

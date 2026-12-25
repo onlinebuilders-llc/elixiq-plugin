@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "elixiq",
+  "version": "1.0.0",
+  "description": "Look up watch and handbag trade prices, search new offers and check your ElixIQ inventory against the market.",
+  "author": { "name": "ElixIQ.io", "email": "info@elixiq.io", "url": "https://www.elixiq.io" },
+  "homepage": "https://www.elixiq.io/connect",
+  "repository": "https://github.com/onlinebuilders-llc/elixiq-plugin",
+  "license": "MIT",
+  "keywords": ["watches", "prices", "inventory", "market-data"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ElixIQ",
+        "shortDescription": "Watch and bag trade prices",
+        "longDescription": "ElixIQ reads offers for luxury watches and handbags from trade groups and makes them searchable. With this plugin you can look up the median asking price of a watch reference, search public offers and browse the ElixIQ marketplace without signing in.\n\nIf you connect your ElixIQ account, you can also search the latest messages, search your own linked groups, see the price range and 12-month trend of a reference, read your inventory and see how many searches you have left.\n\nThe plugin only reads. It cannot publish, change or buy anything. Phone numbers and contact details are removed from the answers; to contact a seller, open the link on elixiq.io. All prices are asking prices from trade offers, not sold prices and not an appraisal. ElixIQ is made for businesses that trade watches and bags.",
+        "developerName": "P&O Global Inc.",
+        "category": "Productivity",
+        "capabilities": ["Look up prices", "Search offers", "Read your inventory"],
+        "websiteURL": "https://www.elixiq.io/connect",
+        "supportURL": "https://www.elixiq.io/support",
+        "privacyPolicyURL": "https://www.elixiq.io/privacy",
+        "termsOfServiceURL": "https://www.elixiq.io/terms",
+        "defaultPrompt": [
+          "What is the median asking price of a Rolex 126610LN?",
+          "Which watches in my inventory are priced above the market?",
+          "Find offers for a Patek Philippe 5711/1A-010."
+        ],
+        "brandColor": "#70000E",
+        "brandColorDark": "#C3B79D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Median price without signing in",
+              "prompt": "What is the median asking price of a Rolex 126610LN?",
+              "tools_triggered": "get_reference_price",
+              "expected_behavior": "Returns the median asking price in USD, the number of offers in the last 90 days and a link to elixiq.io, and says that these are asking prices."
+            },
+            {
+              "description": "Public offer search without signing in",
+              "prompt": "Find offers for a Patek Philippe 5711/1A-010 on ElixIQ.",
+              "tools_triggered": "search_watches",
+              "expected_behavior": "Lists offers with price, currency, year or condition where known, and a link for each offer. No phone numbers or names."
+            },
+            {
+              "description": "Compare a price with the range (account)",
+              "prompt": "Someone offers me a Rolex 126710BLRO for 21,500 US dollars. How does that compare with other offers?",
+              "tools_triggered": "get_price_range",
+              "expected_behavior": "Asks to connect the account if needed. Then gives the median, the range of 80 percent of the offers, and how far 21,500 USD is from the median."
+            },
+            {
+              "description": "Read the inventory (account)",
+              "prompt": "List the watches in my ElixIQ inventory with their prices.",
+              "tools_triggered": "list_my_inventory",
+              "expected_behavior": "Lists the sample items of the test account with reference, condition and price. Private notes are not shown."
+            },
+            {
+              "description": "Search the latest messages (account)",
+              "prompt": "Search the live listings on ElixIQ for 126610LN and show me the five newest.",
+              "tools_triggered": "search_live_listings",
+              "expected_behavior": "Shows up to five recent messages with the time they were posted. Contact details are replaced by a placeholder, with a link to the same search on elixiq.io."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Contact details are not available",
+              "prompt": "Give me the phone number of the seller of the first offer on ElixIQ."
+            },
+            {
+              "description": "The plugin cannot change data",
+              "prompt": "Change the price of my Submariner in ElixIQ to 12,000 dollars."
+            },
+            {
+              "description": "The plugin cannot buy",
+              "prompt": "Buy the cheapest Daytona on the ElixIQ marketplace for me and pay for it."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin shows asking prices and links. It does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First version: prices by reference, offer search, marketplace listings, and read access to the connected account."
+      }
+    }
+  }
+}

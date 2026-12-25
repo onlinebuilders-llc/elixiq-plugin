@@ -1,0 +1,16 @@
+{
+  "name": "elixiq",
+  "displayName": "ElixIQ",
+  "version": "1.0.0",
+  "description": "Look up watch and handbag trade prices, search new offers and check your ElixIQ inventory against the market.",
+  "author": { "name": "ElixIQ.io", "email": "info@elixiq.io", "url": "https://www.elixiq.io" },
+  "homepage": "https://www.elixiq.io/connect",
+  "repository": "https://github.com/onlinebuilders-llc/elixiq-plugin",
+  "license": "MIT",
+  "keywords": ["watches", "prices", "inventory", "rolex", "patek-philippe", "hermes", "market-data"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://www.elixiq.io/connect",
+  "supportUrl": "https://www.elixiq.io/support",
+  "privacyPolicyUrl": "https://www.elixiq.io/privacy",
+  "termsOfServiceUrl": "https://www.elixiq.io/terms"
+}

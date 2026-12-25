@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "elixiq": {
+      "type": "streamable-http",
+      "url": "https://www.elixiq.io/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://www.elixiq.io/oauth/authorize",
+            "tokenUrl": "https://www.elixiq.io/api/oauth/token",
+            "client": { "mode": "cimd" },
+            "baseScopes": ["listings:read", "inventory:read", "account:read"]
+          }
+        }
+      }
+    }
+  }
+}
