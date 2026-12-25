@@ -37,6 +37,8 @@ Then run `/mcp`, choose ElixIQ and sign in if you want to use your account.
 
 **Claude, ChatGPT, Cursor and other apps:** see [elixiq.io/connect](https://www.elixiq.io/connect).
 
+The package for the ChatGPT directory is in the `openai` branch.
+
 ## Data and privacy
 
 The plugin contains no code that runs on your computer. It declares one remote server, `https://www.elixiq.io/api/mcp`, and your AI app sends your search terms there. If you connect your account, you sign in on elixiq.io and allow access there; the plugin never sees your password. You can disconnect at any time in your ElixIQ profile.

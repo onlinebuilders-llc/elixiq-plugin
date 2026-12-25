@@ -8,7 +8,7 @@
   "repository": "https://github.com/onlinebuilders-llc/elixiq-plugin",
   "license": "MIT",
   "keywords": ["watches", "prices", "inventory", "rolex", "patek-philippe", "hermes", "market-data"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.elixiq.io/connect",
   "supportUrl": "https://www.elixiq.io/support",
   "privacyPolicyUrl": "https://www.elixiq.io/privacy",
